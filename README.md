@@ -2,6 +2,10 @@
 
 A lightweight menu bar application that monitors your internet connection and notifies you when it goes offline or comes back online.
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="NetWatch Screenshot" width="400">
+</p>
+
 ## Features
 
 - **Real-time Monitoring** - Continuously checks your internet connection status
