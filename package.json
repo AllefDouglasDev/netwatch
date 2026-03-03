@@ -1,0 +1,25 @@
+{
+  "name": "internet-warner",
+  "version": "1.0.0",
+  "description": "Monitor de conexão de internet para macOS com notificações nativas",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "install-service": "bash scripts/install.sh",
+    "uninstall-service": "bash scripts/uninstall.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "internet",
+    "monitor",
+    "macos",
+    "notification"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "is-online": "^10.0.0"
+  }
+}
