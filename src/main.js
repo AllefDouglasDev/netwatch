@@ -5,6 +5,12 @@ import { fileURLToPath } from 'url';
 import { InternetMonitor } from './monitor.js';
 import { runSpeedTest } from './speedtest.js';
 
+// Memory optimization flags
+app.commandLine.appendSwitch('disable-gpu');
+app.commandLine.appendSwitch('disable-software-rasterizer');
+app.commandLine.appendSwitch('disable-dev-shm-usage');
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=64');
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -42,7 +48,7 @@ app.whenReady().then(() => {
   mb = menubar({
     index: `file://${path.join(__dirname, '..', 'ui', 'index.html')}`,
     icon: iconPath,
-    preloadWindow: true,
+    preloadWindow: false,
     browserWindow: {
       width: 240,
       height: 180,

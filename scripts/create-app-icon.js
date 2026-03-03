@@ -156,6 +156,11 @@ for (const size of sizes) {
   }
 }
 
+// Save a 256x256 PNG for Windows/Linux
+const iconPng = createPNG(256, 256, drawAppIcon);
+fs.writeFileSync(path.join(assetsDir, 'icon.png'), iconPng);
+console.log('Created icon.png (256x256) for Windows/Linux');
+
 // Convert to .icns using iconutil (macOS only)
 try {
   execSync(`iconutil -c icns "${iconsetDir}" -o "${path.join(assetsDir, 'icon.icns')}"`, { stdio: 'inherit' });

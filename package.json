@@ -2,12 +2,15 @@
   "name": "netwatch",
   "productName": "NetWatch",
   "version": "1.0.0",
-  "description": "Monitor de conexão de internet para macOS",
+  "description": "Internet connection monitor",
   "type": "module",
   "main": "src/main.js",
   "scripts": {
     "dev": "electron .",
     "build": "node scripts/create-app-icon.js && electron-builder --mac --dir",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
     "start": "npm run build && node scripts/install.js",
     "uninstall": "node scripts/uninstall.js"
   },
@@ -17,7 +20,6 @@
   "keywords": [
     "internet",
     "monitor",
-    "macos",
     "notification",
     "menubar"
   ],
@@ -37,7 +39,24 @@
     "mac": {
       "category": "public.app-category.utilities",
       "icon": "assets/icon.icns",
-      "target": "dir"
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
     },
     "files": [
       "src/**/*",
@@ -46,7 +65,7 @@
       "!assets/icon.iconset"
     ],
     "directories": {
-      "output": "dist"
+      "output": "release"
     }
   }
 }
