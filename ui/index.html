@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internet Warner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="status-section">
+      <div class="status-indicator" id="status-indicator"></div>
+      <div class="status-text">
+        <h2 id="status-label">Verificando...</h2>
+        <p id="last-check">--</p>
+      </div>
+    </div>
+
+    <div class="speedtest-section">
+      <h3>Teste de Velocidade</h3>
+
+      <div id="speedtest-results" class="results hidden">
+        <div class="result-item">
+          <span class="label">Download</span>
+          <span class="value" id="download-value">-- Mbps</span>
+        </div>
+        <p class="test-time" id="test-time">--</p>
+      </div>
+
+      <div id="progress-container" class="hidden">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text">Iniciando...</p>
+      </div>
+
+      <button id="speedtest-btn" class="btn">Testar Velocidade</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

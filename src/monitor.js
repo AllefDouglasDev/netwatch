@@ -3,9 +3,10 @@ import { CONFIG } from './config.js';
 import { notifyOffline, notifyOnline } from './notifier.js';
 
 export class InternetMonitor {
-  constructor() {
+  constructor(onStatusChange) {
     this.wasOnline = null;
     this.intervalId = null;
+    this.onStatusChange = onStatusChange;
   }
 
   log(message) {
@@ -20,6 +21,9 @@ export class InternetMonitor {
       if (this.wasOnline === null) {
         this.wasOnline = online;
         this.log(`Estado inicial: ${online ? 'Online' : 'Offline'}`);
+        if (this.onStatusChange) {
+          this.onStatusChange(online);
+        }
         return;
       }
 
@@ -32,6 +36,9 @@ export class InternetMonitor {
           notifyOffline();
         }
         this.wasOnline = online;
+        if (this.onStatusChange) {
+          this.onStatusChange(online);
+        }
       }
     } catch (error) {
       this.log(`Erro ao verificar conexão: ${error.message}`);

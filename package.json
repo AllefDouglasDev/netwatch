@@ -1,13 +1,15 @@
 {
-  "name": "internet-warner",
+  "name": "netwatch",
+  "productName": "NetWatch",
   "version": "1.0.0",
-  "description": "Monitor de conexão de internet para macOS com notificações nativas",
+  "description": "Monitor de conexão de internet para macOS",
   "type": "module",
-  "main": "src/index.js",
+  "main": "src/main.js",
   "scripts": {
-    "start": "node src/index.js",
-    "install-service": "bash scripts/install.sh",
-    "uninstall-service": "bash scripts/uninstall.sh"
+    "dev": "electron .",
+    "build": "node scripts/create-app-icon.js && electron-builder --mac --dir",
+    "start": "npm run build && node scripts/install.js",
+    "uninstall": "node scripts/uninstall.js"
   },
   "engines": {
     "node": ">=18"
@@ -16,10 +18,35 @@
     "internet",
     "monitor",
     "macos",
-    "notification"
+    "notification",
+    "menubar"
   ],
   "license": "MIT",
   "dependencies": {
-    "is-online": "^10.0.0"
+    "fast-speedtest-api": "^0.3.2",
+    "is-online": "^10.0.0",
+    "menubar": "^9.4.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.netwatch.app",
+    "productName": "NetWatch",
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.icns",
+      "target": "dir"
+    },
+    "files": [
+      "src/**/*",
+      "ui/**/*",
+      "assets/**/*",
+      "!assets/icon.iconset"
+    ],
+    "directories": {
+      "output": "dist"
+    }
   }
 }
